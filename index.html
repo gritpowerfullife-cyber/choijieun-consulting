@@ -638,7 +638,7 @@ footer b{color:#fff}
       <div class="field"><label for="f3">자녀 학년</label>
         <select id="f3" required><option value="">선택해 주세요</option><option>초등 1~2학년</option><option>초등 3~4학년</option><option>초등 5~6학년</option><option>중학생</option><option>고1</option><option>고2</option><option>고3</option><option>재수생</option></select></div>
       <div class="field"><label for="f4">지금의 고민 (선택)</label><textarea id="f4" placeholder="예) 고2인데 수시와 정시 중 어디에 집중해야 할지 모르겠어요."></textarea></div>
-      <label class="agree"><input type="checkbox" required> 상담 연락을 위한 개인정보(성함, 연락처) 수집에 동의합니다. 상담 후 목적이 끝나면 파기합니다.</label>
+      <label class="agree"><input type="checkbox" required> 상담 연락을 위한 개인정보(성함, 연락처, 자녀 학년, 고민) 수집·이용에 동의합니다. 입력하신 내용은 구글 설문 서비스(해외 서버)에 저장되며, 상담이 끝나면 파기합니다.</label>
       <button class="btn btn-red" type="submit">신청하기</button>
       <div id="formMsg"></div>
     </form>
@@ -685,18 +685,29 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   document.getElementById('menu').classList.remove('open');
 }));
 
-// 신청서 제출
-applyForm.addEventListener('submit', e=>{
+// 신청서 제출 (구글폼으로 전송 → 대표 메일로 알림)
+const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSfSstmE68O4ePDVXWubAWqp4KOLwHa62Scrf9ovV9Zt6D3pag/formResponse";
+const ENTRY = { pick:"entry.1532416853", name:"entry.687845622", phone:"entry.1967510856", grade:"entry.923940637", worry:"entry.262326195", agree:"entry.402456559" };
+const AGREE_TEXT = "상담 연락을 위한 개인정보(성함, 연락처, 자녀 학년, 고민) 수집·이용에 동의합니다. 상담이 끝나면 파기합니다.";
+applyForm.addEventListener('submit', async e=>{
   e.preventDefault();
-  const picks=[...document.querySelectorAll('#pick input:checked')].map(i=>i.value).join(', ')||'미선택';
-  const text=`[상담 신청]\n신청: ${picks}\n성함: ${f1.value}\n연락처: ${f2.value}\n학년: ${f3.value}\n고민: ${f4.value}`;
+  const btn = applyForm.querySelector('button[type=submit]');
+  const picks=[...document.querySelectorAll('#pick input:checked')].map(i=>i.value);
   formMsg.style.display='block';
-  if (CONFIG.googleFormUrl){ window.open(CONFIG.googleFormUrl,'_blank'); formMsg.textContent='신청서 창이 열렸습니다. 남은 항목을 입력해 주세요.'; return; }
-  navigator.clipboard?.writeText(text);
-  formMsg.innerText = CONFIG.kakaoUrl
-    ? '신청 내용이 복사되었습니다. 카카오톡 창에 붙여 넣어 보내 주세요.'
-    : '신청 내용이 복사되었습니다.\n\n'+text;
-  if (CONFIG.kakaoUrl) window.open(CONFIG.kakaoUrl,'_blank');
+  if(!picks.length){ formMsg.style.color='#b3261e'; formMsg.textContent='신청하실 항목을 한 개 이상 선택해 주세요.'; return; }
+  const body = new URLSearchParams();
+  picks.forEach(p=>body.append(ENTRY.pick,p));
+  body.append(ENTRY.name,f1.value.trim()); body.append(ENTRY.phone,f2.value.trim()); body.append(ENTRY.grade,f3.value);
+  body.append(ENTRY.worry,f4.value.trim()); body.append(ENTRY.agree,AGREE_TEXT);
+  btn.disabled=true; btn.textContent='전송 중...'; formMsg.style.color=''; formMsg.textContent='';
+  try{
+    await fetch(FORM_POST,{method:'POST',mode:'no-cors',body});
+    formMsg.innerText='신청이 접수되었습니다. 확인 후 연락드리겠습니다. 감사합니다.';
+    applyForm.reset();
+  }catch(err){
+    formMsg.style.color='#b3261e';
+    formMsg.innerText='전송에 실패했습니다. 잠시 후 다시 시도하시거나 '+CONFIG.phone+' 로 문자를 남겨 주세요.';
+  }finally{ btn.disabled=false; btn.textContent='신청하기'; }
 });
 </script>
 <script>
