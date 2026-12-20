@@ -288,10 +288,17 @@ footer b{color:#fff}
 .subj-card ul{padding-left:18px;font-size:15px;line-height:1.7}
 @media(max-width:1000px){.road{grid-template-columns:repeat(2,1fr)}.road:before{display:none}.five{grid-template-columns:1fr 1fr}.subj{grid-template-columns:1fr}}
 @media(max-width:640px){.road{grid-template-columns:1fr}.five{grid-template-columns:1fr}}
+
+.sembar{background:var(--red)}.sembar a{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;color:#fff;padding:9px 16px;font-size:14.5px;text-align:center}.sembar b{font-weight:800}.sembar i{font-style:normal;text-decoration:underline;font-weight:700}
+.camp{background:var(--paper2)}.camp-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.camp-list{list-style:none;margin:22px 0 26px;border-top:1px solid var(--line)}.camp-list li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}.camp-list b{flex:none;width:84px;color:var(--red);font-weight:800}
+.camp-img img{display:block;width:100%;border-radius:var(--r);box-shadow:0 14px 40px rgba(31,51,84,.18)}.camp-home{margin-top:18px}.camp-home a{color:var(--navy);font-weight:700;text-decoration:underline}
+@media (max-width:980px){.camp-grid{grid-template-columns:1fr;gap:28px}.camp-img{max-width:480px}}
 </style>
 </head>
 <body>
 
+<div class="sembar"><a href="http://hopelandmark.kro.kr/seminar/" target="_blank" rel="noopener"><b>12/23(수) 저녁 8시 · 줌</b><span>상위 0.1% 공부캠프 학부모 소개세미나</span><i>자세히 보기 →</i></a></div>
 <header>
   <div class="wrap nav">
     <a href="#top" class="logo"><b>최지은 코치</b><small>최지은 입시학습컨설팅</small></a>
@@ -306,7 +313,7 @@ footer b{color:#fff}
         <div class="drop"><a href="#route">1일1독해 + 한자어휘</a><a href="#route-videos">수업 영상</a><a href="#route-kids">사자성어 노래</a><a href="#route-photos">교재 · 수업 사진</a></div></li>
       <li><a href="#channels">입시의 모든 것</a>
         <div class="drop"><a href="#channels">블로그 칼럼</a><a href="#channels">유튜브</a><a href="#channels">인스타그램</a><a href="#faq">자주 묻는 질문</a><a href="http://hopelandmark.kro.kr" target="_blank" rel="noopener">희망랜드마크 (꿈찾기 포럼) ↗</a></div></li>
-    </ul>
+    <li><a href="http://hopelandmark.kro.kr/" target="_blank" rel="noopener">희망랜드마크 ↗</a></li> </ul>
     <a href="#contact" class="btn btn-red">상담 신청</a>
     <button class="burger" aria-label="메뉴" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
@@ -341,6 +348,20 @@ footer b{color:#fff}
   </ul>
 </div>
 
+<!-- CAMP (희망랜드마크) -->
+<section id="camp" class="camp"><div class="wrap camp-grid">
+<div><span class="eyebrow">Winter Camp · 희망랜드마크</span>
+<h2>상위 0.1% 공부캠프<br><em style="font-style:normal;color:var(--red)">학부모 소개세미나</em></h2>
+<p class="lead">공부법을 알려줘도 안 하는 아이, 스스로 움직이는 하루를 만듭니다. 희망커넥트와 함께하는 희망랜드마크 초등 3~6학년 캠프를 먼저 설명해 드립니다.</p>
+<ul class="camp-list">
+<li><b>소개세미나</b><span>12월 23일(수) 저녁 8~9시 · 줌(Zoom), 링크는 신청하신 분께 안내</span></li>
+<li><b>캠프</b><span>2027년 2월 13일(토) 10:00~17:00 · 대전(장소 추후 공지) · 선착순 20명</span></li>
+<li><b>5주 줌</b><span>2/20~3/20 매주 토요일 저녁 8~9시 · 개학 전 준비 + 교과서 씹어먹기 실전</span></li>
+</ul>
+<div class="cta-row"><a class="btn btn-red" href="https://tinyurl.com/hopeland" target="_blank" rel="noopener">소개세미나 신청하기</a><a class="btn btn-line" href="http://hopelandmark.kro.kr/seminar/" target="_blank" rel="noopener">포스터·자세히 보기</a></div>
+<p class="camp-home"><a href="http://hopelandmark.kro.kr/" target="_blank" rel="noopener">희망랜드마크 홈페이지 바로가기 ↗</a></p></div>
+<a class="camp-img" href="http://hopelandmark.kro.kr/seminar/" target="_blank" rel="noopener"><img src="images/seminar-card1.jpg" alt="상위 0.1% 공부캠프 학부모 소개세미나 12월 23일" loading="lazy"></a>
+</div></section>
 <!-- PAIN -->
 <section>
   <div class="wrap">
