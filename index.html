@@ -940,5 +940,96 @@ if(PHOTOS.length){PHOTOS.forEach(p=>{const f=document.createElement('figure');f.
 else{photoGrid.style.display='none';document.getElementById('route-photos').style.display='none';document.querySelectorAll('a[href="#route-photos"]').forEach(a=>a.style.display='none');}
 if(WAITROOM_URL){const w=document.getElementById('waitBtn');w.href=WAITROOM_URL;w.target='_blank';w.rel='noopener';w.removeAttribute('data-pick');}
 </script>
+<!-- 신청 팝업 (접속 후 잠시 뒤 자동으로 뜸 · 오늘 하루 보지 않기 가능) -->
+<style>
+#applyPop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,15,25,.62)}
+#applyPop.show{display:flex}
+#applyPop .ap-box{background:#fff;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#applyPop .ap-head{background:var(--navy);color:#fff;padding:26px 26px 20px;border-radius:20px 20px 0 0;position:relative}
+#applyPop .ap-tag{display:inline-block;background:#f0b94a;color:#1c2433;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+#applyPop .ap-head h3{margin:0 0 8px;font-size:21px;line-height:1.4}
+#applyPop .ap-head p{margin:0;font-size:14px;opacity:.85;line-height:1.5}
+#applyPop .ap-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#applyPop form{padding:20px 26px 8px}
+#applyPop .ap-f{margin-bottom:12px}
+#applyPop label.ap-l{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+#applyPop input[type=text],#applyPop input[type=tel],#applyPop select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);box-sizing:border-box}
+#applyPop .ap-agree{display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--ink2);margin:4px 0 14px}
+#applyPop .ap-agree input{margin-top:3px;flex:none}
+#applyPop .ap-go{width:100%;justify-content:center}
+#applyPop .ap-msg{display:none;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--navy);font-weight:700}
+#applyPop .ap-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 26px 20px;font-size:13px}
+#applyPop .ap-ft a{color:var(--navy);font-weight:700;text-decoration:underline}
+#applyPop .ap-ft button{border:0;background:none;color:#7a8396;font-size:13px;cursor:pointer;padding:6px 2px;font-family:inherit}
+</style>
+<div id="applyPop" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+  <div class="ap-box">
+    <div class="ap-head">
+      <button type="button" class="ap-x" aria-label="닫기" data-ap-close>&times;</button>
+      <span class="ap-tag">상담 · 수업 신청</span>
+      <h3 id="apTitle">지금 아이의 학년에서<br>해야 할 일부터 알려 드릴게요</h3>
+      <p>1분이면 끝나요. 남겨 주시면 확인 후 연락드립니다.</p>
+    </div>
+    <form id="apForm">
+      <div class="ap-f"><label class="ap-l" for="apPick">신청 항목</label>
+        <select id="apPick" required>
+          <option value="">선택해 주세요</option>
+          <option>초등 어휘·문해력</option>
+          <option>한자·사자성어</option>
+          <option>역사·세계사</option>
+          <option>교과서 씹어먹기</option>
+          <option>입시컨설팅</option>
+          <option>면접 준비</option>
+          <option>고교 생활·진로 설계</option>
+          <option>학부모 강의</option>
+        </select></div>
+      <div class="ap-f"><label class="ap-l" for="apName">학부모님 성함</label><input id="apName" type="text" autocomplete="name" required></div>
+      <div class="ap-f"><label class="ap-l" for="apPhone">연락처</label><input id="apPhone" type="tel" placeholder="010-0000-0000" autocomplete="tel" required></div>
+      <div class="ap-f"><label class="ap-l" for="apGrade">자녀 학년</label>
+        <select id="apGrade" required><option value="">선택해 주세요</option><option>초등 1~2학년</option><option>초등 3~4학년</option><option>초등 5~6학년</option><option>중학생</option><option>고1</option><option>고2</option><option>고3</option><option>재수생</option></select></div>
+      <label class="ap-agree"><input type="checkbox" id="apAgree" required><span>상담 연락을 위한 개인정보(성함, 연락처, 자녀 학년) 수집·이용에 동의합니다. 입력하신 내용은 구글 설문 서비스(해외 서버)에 저장되며, 상담이 끝나면 파기합니다.</span></label>
+      <button class="btn btn-red ap-go" type="submit">신청하기</button>
+      <p class="ap-msg" id="apMsg"></p>
+    </form>
+    <div class="ap-ft"><a href="#contact" data-ap-close>자세히 상담 남기기</a><span><button type="button" data-ap-today>오늘 하루 보지 않기</button><button type="button" data-ap-close>닫기</button></span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('applyPop'); if(!pop) return;
+  var KEY='jc-ap-hide', today=new Date().toISOString().slice(0,10);
+  function hiddenToday(){try{return localStorage.getItem(KEY)===today}catch(e){return false}}
+  function open(){pop.classList.add('show');document.body.style.overflow='hidden'}
+  function close(){pop.classList.remove('show');document.body.style.overflow=''}
+  pop.addEventListener('click',function(e){
+    if(e.target===pop||e.target.closest('[data-ap-close]'))close();
+    if(e.target.closest('[data-ap-today]')){try{localStorage.setItem(KEY,today)}catch(x){}close()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.getElementById('apForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var f=e.target,btn=f.querySelector('button[type=submit]'),msg=document.getElementById('apMsg');
+    var body=new URLSearchParams();
+    body.append(ENTRY.pick,apPick.value);body.append(ENTRY.name,apName.value.trim());body.append(ENTRY.phone,apPhone.value.trim());
+    body.append(ENTRY.grade,apGrade.value);body.append(ENTRY.worry,'(팝업 신청)');body.append(ENTRY.agree,AGREE_TEXT);
+    btn.disabled=true;btn.textContent='전송 중...';msg.style.display='block';msg.style.color='';msg.textContent='';
+    try{
+      await fetch(FORM_POST,{method:'POST',mode:'no-cors',body:body});
+      msg.innerText='신청이 접수되었습니다. 확인 후 연락드리겠습니다. 감사합니다.';
+      f.reset();
+      try{localStorage.setItem(KEY,today)}catch(x){}
+      setTimeout(close,2800);
+    }catch(err){
+      msg.style.color='#b3261e';
+      msg.innerText='전송에 실패했습니다. 잠시 후 다시 시도하시거나 '+CONFIG.phone+' 로 문자를 남겨 주세요.';
+    }finally{btn.disabled=false;btn.textContent='신청하기'}
+  });
+  setTimeout(function(){
+    if(hiddenToday()||location.hash==='#contact'||document.querySelector('dialog[open]'))return;
+    open();
+  },3000);
+  window.openApplyPop=open;
+})();
+</script>
 </body>
 </html>
