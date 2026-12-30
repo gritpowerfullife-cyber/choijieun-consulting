@@ -963,6 +963,9 @@ if(WAITROOM_URL){const w=document.getElementById('waitBtn');w.href=WAITROOM_URL;
 #applyPop .ap-agree{display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--ink2);margin:0 0 8px}
 #applyPop .ap-agree input{margin-top:3px;flex:none}
 #applyPop details{font-size:12px;color:var(--ink2);margin:-2px 0 8px 24px}
+#applyPop details{border:0;padding:0;background:none}
+#applyPop summary{padding:2px 0;font-size:12px;font-weight:600;cursor:pointer;list-style:revert}
+#applyPop summary::after,#applyPop summary::before{content:none!important}
 #applyPop details p{margin:4px 0 0;line-height:1.55;white-space:pre-line}
 #applyPop .ap-go{width:100%;justify-content:center;margin-top:6px}
 #applyPop .ap-msg{display:none;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--navy);font-weight:700}
